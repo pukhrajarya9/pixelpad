@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixelPad · Pixel art editor</title>
+  <meta name="description" content="Draw pixel art offline, edit a few tiny characters, and export sharp transparent PNGs.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/pixel-core.js"></script>
+  <script defer src="js/artwork.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand"><img src="assets/mark.svg" alt="" width="36" height="36">PixelPad</div>
+      <div class="project">
+        <button id="rename" title="Rename artwork"><span id="name"></span><i data-icon="edit"></i></button>
+        <span id="save-state" role="status"></span>
+      </div>
+      <nav aria-label="Project actions">
+        <button id="help" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><i data-icon="keyboard"></i><span>Shortcuts</span></button>
+        <button class="btn" id="new" aria-label="New artwork"><i data-icon="plus"></i><span>New</span></button>
+        <button class="btn primary" id="export"><i data-icon="download"></i>Export<span>&nbsp;PNG</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="rail left">
+      <section class="card toolbox">
+        <h2>Tools</h2>
+        <div id="tools" role="group" aria-label="Drawing tools"></div>
+        <div class="brush">
+          <div class="section-heading"><h3>Brush size</h3><span id="brush-size">1 px</span></div>
+          <div id="widths" role="group" aria-label="Brush size"></div>
+        </div>
+      </section>
+      <section class="card transform">
+        <h2>Transform</h2>
+        <div class="actions">
+          <button data-action="flipX" aria-label="Flip horizontally" title="Flip horizontally"><i data-icon="flipX"></i></button>
+          <button data-action="flipY" aria-label="Flip vertically" title="Flip vertically"><i data-icon="flipY"></i></button>
+          <button data-action="rotate" aria-label="Rotate clockwise" title="Rotate clockwise"><i data-icon="rotate"></i></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="center">
+      <section class="card drawing" aria-label="Drawing canvas">
+        <div class="toolbar">
+          <button id="resize" title="Change canvas size"><i data-icon="canvas"></i><span id="dimensions"></span><i data-icon="down"></i></button>
+          <div class="spacer"></div>
+          <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-icon="undo"></i></button>
+          <button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><i data-icon="redo"></i></button>
+          <span class="separator"></span>
+          <button id="grid" title="Toggle pixel grid (G)" aria-label="Pixel grid" aria-pressed="true"><i data-icon="grid"></i><span>Grid</span></button>
+          <span class="separator"></span>
+          <button id="clear" title="Clear canvas" aria-label="Clear canvas"><i data-icon="trash"></i></button>
+        </div>
+        <div class="board checker">
+          <canvas id="canvas" tabindex="0" aria-label="Pixel editor. Arrow keys move. Space applies the selected tool. Press question mark for help."></canvas>
+          <div id="grid-lines"></div>
+          <div id="cursor" hidden></div>
+        </div>
+      </section>
+      <div class="status">
+        <span><i data-icon="target"></i><span id="coords">X – &nbsp; Y –</span></span>
+        <span><i data-icon="mouse"></i>Right-click to erase</span>
+      </div>
+    </div>
+
+    <div class="rail right">
+      <section class="card colors">
+        <div class="section-heading">
+          <h2>Colors</h2>
+          <button id="custom" title="Mix a custom color" aria-label="Mix a custom color"><i data-icon="plus"></i></button>
+        </div>
+        <div class="color-editor">
+          <input type="color" id="picker" aria-label="Choose color" title="Choose color">
+          <input type="text" id="hex" maxlength="7" aria-label="Hex color" spellcheck="false" autocomplete="off">
+          <button id="copy" title="Copy hex code" aria-label="Copy hex code"><i data-icon="copy"></i></button>
+        </div>
+        <div id="palette" role="group" aria-label="Color palette"></div>
+      </section>
+      <section class="card preview">
+        <div class="section-heading">
+          <h2>Preview</h2>
+          <button id="expand" title="Expand preview" aria-label="Expand preview"><i data-icon="expand"></i></button>
+        </div>
+        <div class="sample checker"><canvas id="sample" aria-label="Art preview"></canvas></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="section-heading">
+      <h2 id="modal-title"></h2>
+      <button type="button" id="close" aria-label="Close"><i data-icon="close"></i></button>
+    </div>
+    <form id="form">
+      <div id="fields"></div>
+      <div class="dialog-buttons">
+        <button id="cancel" class="btn" type="button">Cancel</button>
+        <button id="confirm" class="btn primary" type="submit">OK</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript in your browser to draw with PixelPad.</noscript>
+</body>
+</html>
